@@ -6,7 +6,7 @@ French README: `README.fr.md`
 
 Since version 0.8 the map lives in the game. The former browser viewer (`MapExtensionViewer.html`, `map-tiles/`) and its local HTTP API are removed; see [Upgrading from 0.7](#upgrading-from-07).
 
-The plugin works in solo and in co-op; install the client build only. StarRupture ended dedicated-server support, so no server package is published any more (the last one, 0.8, is no longer maintained).
+The plugin works in solo, in co-op and on dedicated servers. Players install the client build; a dedicated server also needs the server build.
 
 In co-op (one player hosts the game), every player installs the client build. The host can share their map with the joining players (experimental, not tested in a real co-op game yet; feedback is welcome): tick **Share map with co-op players (experimental)** in the in-game map toolbar (saved as `[Coop] ShareMapWithClients`). Joining players then see the host's cargo network, teleporters, players, points of interest and rupture cycle; the toolbar shows `Map: from host`, or `Map: local` when the host does not share or runs a different MapExtension version.
 
@@ -45,7 +45,7 @@ The timeline uses a calibrated 3240-second cycle (30/60/600/2430/120 seconds), a
 
 ## Dedicated-server sync compatibility
 
-No server package is published any more. The client still speaks sync protocol v6, so the last server DLL (0.8) keeps working with it, unmaintained. Protocol versions must match exactly: a v6 client ignores packets from another protocol version.
+On a dedicated server, the server build sends the map to the players (sync protocol v6). Update the client and server DLLs together: protocol versions must match exactly, and a v6 client ignores packets from another protocol version. The server needs Mod Loader 1.28.1 or newer on the latest game build. The 0.11 server build has not been tested on a running dedicated server yet.
 
 ## Installation and updates
 
@@ -69,6 +69,11 @@ One limit is worth knowing:
 - The auto-updater replaces the DLL only. `Plugins/MapExtension/map-data/` is not updated; when a release changes the catalog, copy that folder again from the client archive.
 
 Automatic updates can be disabled modloader-wide with `[AutoUpdate] Enabled=0` in `modloader.ini`.
+
+### Upgrading from 0.10
+
+- Replace the client DLL; the `Plugins/MapExtension/` folder does not change. Update the Mod Loader to 1.28.0 or newer.
+- Dedicated server: the server package is back. Copy the content of its `Plugins/` folder into the server's ModLoader `Plugins/` folder, replacing any 0.8 DLL. Needs Mod Loader 1.28.1 or newer.
 
 ### Upgrading from 0.9
 

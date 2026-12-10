@@ -6,7 +6,7 @@ README anglais : `README.md`
 
 Depuis la version 0.8, la carte est dans le jeu. L'ancien viewer navigateur (`MapExtensionViewer.html`, `map-tiles/`) et son API HTTP locale sont supprimes ; voir [Mise a jour depuis la 0.7](#mise-a-jour-depuis-la-07).
 
-Le plugin fonctionne en solo et en coop ; seul le build client est a installer. StarRupture a arrete le support des serveurs dedies, aucun paquet serveur n'est donc plus publie (le dernier, 0.8, n'est plus maintenu).
+Le plugin fonctionne en solo, en coop et sur serveur dedie. Les joueurs installent le build client ; un serveur dedie a aussi besoin du build serveur.
 
 En coop (un joueur heberge la partie), chaque joueur installe le build client. L'hote peut partager sa carte avec les joueurs qui le rejoignent (experimental, pas encore teste dans une vraie partie coop ; les retours sont les bienvenus) : cocher **Share map with co-op players (experimental)** dans la barre de la carte en jeu (enregistre dans `[Coop] ShareMapWithClients`). Les joueurs qui rejoignent voient alors le reseau cargo, les teleporteurs, les joueurs, les points d'interet et le cycle de rupture de l'hote ; la barre affiche `Map: from host`, ou `Map: local` quand l'hote ne partage pas ou utilise une autre version de MapExtension.
 
@@ -45,7 +45,7 @@ La timeline utilise un cycle calibre de 3240 secondes (30/60/600/2430/120 second
 
 ## Compatibilite de la synchronisation serveur dedie
 
-Aucun paquet serveur n'est plus publie. Le client parle toujours le protocole de synchronisation v6, donc la derniere DLL serveur (0.8) continue de fonctionner avec lui, sans maintenance. Les versions de protocole doivent correspondre exactement : un client v6 ignore les paquets d'une autre version de protocole.
+Sur un serveur dedie, le build serveur envoie la carte aux joueurs (protocole de synchronisation v6). Mettre a jour les DLL client et serveur ensemble : les versions de protocole doivent correspondre exactement, et un client v6 ignore les paquets d'une autre version. Sur la derniere version du jeu, le serveur a besoin du Mod Loader 1.28.1 ou plus recent. Le build serveur 0.11 n'a pas encore ete teste sur un serveur dedie en fonctionnement.
 
 ## Installation et mises a jour
 
@@ -69,6 +69,11 @@ Une limite a connaitre :
 - La mise a jour automatique ne remplace que la DLL. `Plugins/MapExtension/map-data/` n'est pas mis a jour ; quand une release modifie le catalogue, recopier ce dossier depuis l'archive client.
 
 Les mises a jour automatiques peuvent etre desactivees globalement dans le modloader avec `[AutoUpdate] Enabled=0` dans `modloader.ini`.
+
+### Mise a jour depuis la 0.10
+
+- Remplacer la DLL client ; le dossier `Plugins/MapExtension/` ne change pas. Mettre le Mod Loader en 1.28.0 ou plus recent.
+- Serveur dedie : le paquet serveur est de retour. Copier le contenu de son dossier `Plugins/` dans le dossier `Plugins/` du ModLoader du serveur, en remplacant une eventuelle DLL 0.8. Demande le Mod Loader 1.28.1 ou plus recent.
 
 ### Mise a jour depuis la 0.9
 

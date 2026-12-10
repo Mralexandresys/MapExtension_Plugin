@@ -29,7 +29,7 @@ Solo/local sessions use local game state. Dedicated-server sessions use the serv
 
 All plugin C++ lives under `src/`. Paths below that start with a source file name, `client/`, `server/` or `shared/` are relative to `src/`; `src/` is on the include path, so includes do not carry the prefix.
 
-- `plugin.cpp`: plugin metadata, startup, shutdown, config/runtime registration, and the client-only `OnPluginLoadHooks` export.
+- `plugin.cpp`: plugin metadata, startup, shutdown, config/runtime registration, and the `OnPluginLoadHooks` export.
 - `plugin.h`, `dllmain.cpp`: exported plugin entry points and Windows DLL attach/detach plumbing.
 - `plugin_config.h`: config schema and typed config accessors.
 - `plugin_config.cpp`: storage for the config interface and plugin-self pointers; schema initialization lives in `plugin_config.h`.
@@ -113,7 +113,7 @@ Server validation command: `./build.sh server release --summary`.
 
 - Client builds define `MODLOADER_CLIENT_BUILD`; server builds define `MODLOADER_SERVER_BUILD`.
 - `client/*.cpp` files are excluded from server configurations in the project file.
-- `server/map_sync_server.cpp` is built in both configurations: the client build uses it to answer as a co-op host when `[Coop] ShareMapWithClients` is on. StarRupture ended dedicated-server support; the release workflow publishes the client package only.
+- `server/map_sync_server.cpp` is built in both configurations: the client build uses it to answer as a co-op host when `[Coop] ShareMapWithClients` is on. The release workflow publishes both a client and a server package.
 - Shared C++ used by both builds lives directly in `src/` and in `src/shared/`; changes there require both client and server validation.
 - The runtime startup path is `PluginInit` in `plugin.cpp` -> `MapExtensionPluginConfig::Config::Initialize` -> `MapStateRuntime::RegisterCallbacks`.
 - `MapStateRuntime::RegisterCallbacks` owns hook registration and initialization of both sync modules; keep lifecycle changes symmetric with shutdown.
@@ -136,13 +136,13 @@ Server validation command: `./build.sh server release --summary`.
 
 ## Reading game data on any game build (PLUGIN_MAP_MIGRATED)
 
-- The client build sets `PLUGIN_MAP_MIGRATED` with `PLUGIN_GAME_BUILT_CL` (from the Game-SDK's `build_cl.txt`), so one DLL runs on any game build the mod loader knows, including one released after the build. Keep every game read behind `game_fields.h`:
+- Both builds set `PLUGIN_MAP_MIGRATED` with `PLUGIN_GAME_BUILT_CL` (from the target's Game-SDK `build_cl.txt`), so each DLL runs on any game build the mod loader knows, including one released after the build. Keep every game read behind `game_fields.h`:
   - a member: `MX_FIELD(Group, Class, Member)` at namespace scope, read with `MX(object, Class, Member)`; a nested struct through `MX_PTR`, never by value;
   - an array of game structs: `MX_SIZE` + `MX_AT`, never `array[i]` or a range-for; a `TMap`: `MX_MAP` / `PluginMap::ScriptMapView` with `MX_LIVE_SIZE` and `MX_LIVE_ALIGN`;
   - a game UFunction: `MX_RETURN_ROWS` / `MX_PARAMS_SIZE` / `MX_PARAM`, called through `GameFields::Invoke` or `MX_RETURN`, never the generated SDK method. The project does not compile `Chimera_functions.cpp`, `ChimeraUI_functions.cpp`, `UMG_functions.cpp` or `CommonUI_functions.cpp`, so a call to a generated game method fails at link time; only `Basic.cpp`, `CoreUObject_functions.cpp` and `Engine_functions.cpp` are built;
   - a game enum: through a `GameFields::LiveEnum` translator (`MapStateSdk::Live*`), so a renumbered enum still compares with the SDK constants.
 - Never write `object->Member`, `sizeof`/`alignof` of a game struct, or copy a game struct by value in plugin code; engine types (`FVector`, `FName`, `FText`, `FString`, `TArray` headers, `FSlateBrush`, `UObject` internals) stay compiled. Run the SDK's `tools/rule3-check.mjs --mode report` after a change; only the suspects on our own types (`Tiles`, `ItemCount`, `CustomNames`, `RequestedAmount`) may remain. The checker cannot type many receivers, so also grep the change for member names of game classes.
-- A row the loader cannot place turns off its group (`GameFields::Group`) only; code reading an unresolved row gets a value-initialised result. The server build has no `OnPluginLoadHooks`, resolves nothing and is not migrated.
+- A row the loader cannot place turns off its group (`GameFields::Group`) only; code reading an unresolved row gets a value-initialised result. The server build resolves the same rows; only the native reads are client-only.
 - Validate a migration change with the cross build as well: build against the CL-127004 Game SDK (`659656c0`, plus a `build_cl.txt`) and run it on the installed build with `FieldAudit=1`.
 
 ## In-game map threading and native reads
