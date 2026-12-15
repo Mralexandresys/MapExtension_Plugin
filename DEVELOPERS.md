@@ -190,7 +190,7 @@ The files contain compact JSON wrapped as `SRMAPDATA(<payload>);`. The wrapper d
    - `Plugins/MapExtension_Plugin.dll` from `build/Client Release/Plugins/`
    - `Plugins/MapExtension_Plugin.json`, the update sidecar whose only field is `manifest_url` (see the GitHub Actions release section below); omit it only if the archive is not meant to receive automatic updates
    - `Plugins/MapExtension/map-data/` holding `manifest.js`, `pois.js` and `resources-*.js` from `map-data/` (`./build.sh client ...` stages this folder next to the built DLL)
-3. Create a server archive containing `Plugins/MapExtension_Plugin.dll` from `build/Server Release/Plugins/`.
+3. Create a server archive containing `Plugins/MapExtension_Plugin.dll` from `build/Server Release/Plugins/` and its `Plugins/MapExtension_Plugin.json` sidecar.
 4. (Optional) add `README.md`, `README.fr.md`, `LICENSE`, notice files, and `licenses/` content alongside the binaries if you want a fuller release bundle.
 5. Verify that no files from `.gitignore` leaked into the packages, then sign or checksum the archives before publishing them.
 
@@ -213,13 +213,15 @@ The workflow:
 4. builds both the client and server plugin DLLs against that SDK checkout
 5. creates a client zip with the client DLL, `Plugins/MapExtension/map-data/`, and `Plugins/MapExtension_Plugin.json` sidecar whose only field is `manifest_url`; `.pdb` files are included when available
 6. publishes `MapExtension_Plugin-client-manifest.json` and a direct client DLL asset for the modloader auto-updater
-7. creates a separate server zip with the server DLL
+7. creates a separate server zip with the server DLL and its own sidecar, and publishes `MapExtension_Plugin-server-manifest.json` and a direct server DLL asset; the server zip is uploaded to Nexus Mods only when the `NEXUSMODS_SERVER_FILE_ID` secret is set
 8. creates a plugin tag in the format `ML-<sdk-version>-vX.Y` (for example `ML-2026.04.09-200640-v0.2` or `ML-v1.2.0-v0.2`, depending on the selected SDK tag)
 9. publishes a GitHub release in the plugin repository
 
+The loader compares plugin versions by number: the DLL (`MODLOADER_BUILD_TAG`) and both manifests carry the `plugin_version` input (for example `v0.11`), never the `ML-...` tag, which is kept for the GitHub release, the zips and Nexus. The manifests also carry `download_sha256`. Builds up to 0.10 reported the full tag, which the loader cannot compare, so players coming from them replace the DLL by hand once; say so in the release notes of the first release built this way.
+
 The modloader auto-updater replaces `MapExtension_Plugin.dll` only. `Plugins/MapExtension/map-data/` is never updated by it, so a release that changes the catalog must tell users to copy that folder again.
 
-The server build ships no sidecar and is not auto-updated. Sync protocol v6 requires an exact protocol-version match, so releases using it must tell server admins to update the client and dedicated-server DLLs together. A mixed-version pair ignores incompatible packets and cannot publish a remote snapshot.
+The server archive ships its own sidecar, pointing at the server manifest. Sync protocol v6 requires an exact protocol-version match, so releases using it must tell server admins to update the client and dedicated-server DLLs together. A mixed-version pair ignores incompatible packets and cannot publish a remote snapshot.
 
 `interface_version_min`/`interface_version_max` in the manifest are read from `PLUGIN_INTERFACE_VERSION_MIN`/`PLUGIN_INTERFACE_VERSION_MAX` in the SDK header, matching the SDK's reference workflow. The loader only checks that this range overlaps its own, so the published range is wider than the single `PLUGIN_INTERFACE_VERSION` the DLL actually declares.
 
@@ -255,7 +257,7 @@ Protocol v2 added POIs to the existing rupture, player, teleporter, cargo-marker
 
 **Co-op.** A client in net mode `Client` on a non-dedicated session requests the same snapshots from the host every 5 s. It uses the host snapshot only while one arrived in the last 15 s (`HasFreshCoopHostSnapshot`) and otherwise keeps its local capture, so a host that does not share, or runs another plugin version (the loader drops packets between different plugin versions), leaves the joining player on the local map. On the host, the flag `kPlayerEntrySelf` comes only from the recipient's key, never from the host's own `IsSelf`.
 
-**Always update the client and dedicated-server builds together when deploying protocol v6.** The client sidecar updates only `MapExtension_Plugin.dll` on player machines; it does not update the dedicated-server DLL. A mismatched pair will ignore each other's packets, so the server DLL must be replaced manually during the same rollout.
+**Always update the client and dedicated-server builds together when deploying protocol v6.** Each sidecar updates only the DLL on its own machine, so players and the server can be on different versions until both have restarted. A mismatched pair will ignore each other's packets.
 
 ## Snapshot semantics
 

@@ -37,17 +37,11 @@ const IPluginSelf* GetPluginSelf() { return g_pluginSelf; }
 #error "MapExtension_Plugin must be built as a client or server plugin"
 #endif
 
-// Every game member, size and function the client reads comes from the loader by name
-// (game_fields.h), so it may run on a game build it was not compiled for. The server build
-// has no OnPluginLoadHooks to resolve them and stays bound to its own build.
-#if defined(MODLOADER_CLIENT_BUILD)
+// Every game member, size and function the plugin reads comes from the loader by name
+// (game_fields.h), so both builds may run on a game build they were not compiled for.
 // A migrated plugin that names no game build is refused on every build: stop the build instead.
 static_assert(PLUGIN_GAME_BUILT_CL != 0,
-	"PLUGIN_GAME_BUILT_CL is 0: the Game-SDK has no Client/build_cl.txt; pass /p:PluginGameBuiltCL=<CL>");
-#define MAPEXTENSION_MAP_FLAGS PLUGIN_MAP_MIGRATED
-#else
-#define MAPEXTENSION_MAP_FLAGS 0u
-#endif
+	"PLUGIN_GAME_BUILT_CL is 0: the Game-SDK has no build_cl.txt for this target; pass /p:PluginGameBuiltCL=<CL>");
 
 static PluginInfo s_pluginInfo = {
 	"MapExtension_Plugin",
@@ -57,7 +51,7 @@ static PluginInfo s_pluginInfo = {
 	PLUGIN_INTERFACE_VERSION,
 	MAPEXTENSION_PLUGIN_TARGET,
 	PLUGIN_GAME_BUILT_CL,
-	MAPEXTENSION_MAP_FLAGS
+	PLUGIN_MAP_MIGRATED
 };
 
 extern "C" {
@@ -67,14 +61,14 @@ __declspec(dllexport) PluginInfo* GetPluginInfo()
 	return &s_pluginInfo;
 }
 
-#if defined(MODLOADER_CLIENT_BUILD)
 // Export optionnel : seul moment ou le loader accepte une resolution d'adresse.
 __declspec(dllexport) void OnPluginLoadHooks(IPluginSelf* self, IPluginHookScanner* scanner)
 {
 	GameFields::ResolveAll(self, scanner);
+#if defined(MODLOADER_CLIENT_BUILD)
 	MapExtensionClient::InGameMap::ResolveNativeAccess(self, scanner);
-}
 #endif
+}
 
 __declspec(dllexport) bool PluginInit(IPluginSelf* self)
 {

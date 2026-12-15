@@ -1,43 +1,220 @@
+[center][size=6][b]MapExtension[/b][/size]
+[size=4]A logistics map inside StarRupture[/size]
 
-[size=6][b]MapExtension_Plugin[/b][/size]
-
-[size=4][b]About This Mod[/b][/size]
-
-MapExtension_Plugin adds a [b]logistics map inside StarRupture[/b].
-
-Press [b]F8[/b] in game to open a map panel drawn on the game's own map terrain. It shows your cargo network, teleporters, players, base cores, monoliths, antennas, resources and the rupture cycle, all read live from your current session.
-
-The goal is simple: [b]make your world easier to read[/b] once your base and transport setup become harder to follow.
-
-[b]Multiplayer now means co-op:[/b] StarRupture ended dedicated-server support, so MapExtension no longer supports dedicated servers for now, as long as there are none. Multiplayer support moves to co-op, where the host can share their map with the players who join (experimental, see the v0.10 change log).
-
-[b]New in 0.10:[/b] the map [b]keeps working after a game update[/b], without waiting for a new MapExtension version.
-
-[b]New in 0.8:[/b] the map now lives in the game. The browser page ([b]MapExtensionViewer.html[/b]) is no longer part of the mod.
+Press [b]F8[/b] in game: your cargo network, teleporters, players, base cores, monoliths, antennas, resources and the rupture cycle, on the game's own map, read live from your session.
 
 [img]https://staticdelivery.nexusmods.com/mods/8632/images/91/91-1794757141-1215732237.png[/img]
+
+[size=3][b]Requires [url=https://www.nexusmods.com/starrupture/mods/89]AlienX's Mod Loader[/url][/b][/size]
+Solo, co-op (experimental) and dedicated servers - keeps working after game updates - read-only, never touches your save[/center]
+
 [line]
 
 [size=4][b]Features[/b][/size]
+
+[b]Cargo network[/b]
 [list]
-[*]Open the map in game with [b]F8[/b] (configurable); close it with the same key or [b]Escape[/b]. Drag to pan, mouse wheel to zoom[/*]
-[*]Show [b]Cargo Dispatchers[/b], [b]Cargo Receivers[/b] and the [b]links[/b] between them[/*]
-[*]Hover a cargo or a link to see the [b]transported items[/b] with their icons and requested amounts (requested amounts, not measured throughput)[/*]
-[*][b]Click a cargo[/b] to isolate its links; the others fade out[/*]
-[*][b]Filter the cargo network by item[/b], with a search box, and optionally hide cargo points that have no link[/*]
-[*]Show [b]teleporters[/b] and [b]players[/b], with your own player highlighted[/*]
-[*]Show your [b]base cores[/b] with their name, level, cooling usage and infection state[/*]
-[*]Show every [b]monolith[/b] with its state (disabled, cooldown, enabled, charged, attack in progress), its [b]charge percentage[/b] before an attack and the target of an attack in progress[/*]
-[*]Show [b]antennas[/b] (geo scanners) with their state[/*]
-[*]Show [b]abandoned bases[/b] with their discovery state and what is left to collect, plus caves and other points of interest[/*]
-[*]Show [b]Ignitium[/b] and [b]Star Tears[/b] according to the rupture phase, with a [b]rupture strip[/b] at the top of the map: phase, time left and the resource of that phase[/*]
-[*][b]Co-op (experimental):[/b] the host can share their map with the players who join them[/*]
-[*]Browse a built-in [b]world catalog[/b]: extractor deposits with purity (Impure, Normal, Pure), plants, creatures and points of interest, one filter per type, drawn with the game's own icons[/*]
+[*]Cargo Dispatchers, Cargo Receivers and the links between them[/*]
+[*]Hover a cargo or a link: transported items with their icons and requested amounts (requested, not measured throughput)[/*]
+[*]Click a cargo to isolate its links; filter the network by item with a search box; hide cargo points without links[/*]
+[/list]
+
+[center][img]https://staticdelivery.nexusmods.com/mods/8632/images/91/91-1794745217-1081008658.png[/img]
+[i]Hover or click a cargo to see what travels through its links[/i]
+
+[img]https://staticdelivery.nexusmods.com/mods/8632/images/91/91-1794745219-1090947286.png[/img]
+[i]Filter the cargo network by item[/i][/center]
+
+[b]World state, live[/b]
+[list]
+[*]Teleporters and players, with your own player highlighted[/*]
+[*]Base cores: name, level, cooling usage, infection[/*]
+[*]Monoliths: state, charge percentage before an attack, and the base an attack is heading for[/*]
+[*]Antennas (geo scanners) and abandoned bases: discovered or not, what is left to collect[/*]
+[*]Rupture strip: phase, time left, and where Ignitium or Star Tears are for that phase[/*]
+[/list]
+
+[center][img]https://staticdelivery.nexusmods.com/mods/8632/images/91/91-1794745220-1113120170.png[/img]
+[i]Monolith states and charge[/i]
+
+[img]https://staticdelivery.nexusmods.com/mods/8632/images/91/91-1794745221-574104465.png[/img]
+[i]Rupture strip and Ignitium sites[/i][/center]
+
+[b]More screenshots: monolith attack, abandoned base, antennas[/b]
+[spoiler]
+[center][img]https://staticdelivery.nexusmods.com/mods/8632/images/91/91-1794745221-1283372048.png[/img]
+[i]Monolith attack and its target base[/i]
+
+[img]https://staticdelivery.nexusmods.com/mods/8632/images/91/91-1794745223-754122773.png[/img]
+[i]Abandoned base: discovery and what is left[/i]
+
+[img]https://staticdelivery.nexusmods.com/mods/8632/images/91/91-1794745224-1042652222.png[/img]
+[i]Antenna states[/i][/center]
+[/spoiler]
+
+[b]World catalog[/b]
+[list]
+[*]Extractor deposits with purity (Impure, Normal, Pure), plants, creatures, caves and points of interest[/*]
+[*]Visible right away, no exploration needed; one filter per type, drawn with the game's own icons[/*]
+[/list]
+
+[center][img]https://staticdelivery.nexusmods.com/mods/8632/images/91/91-1794745225-1329175398.png[/img]
+[i]Built-in world catalog: deposits with purity, plants and points of interest[/i][/center]
+
+[b]Controls[/b]
+[list]
+[*][b]F8[/b] opens and closes the map (configurable), [b]Escape[/b] closes it[/*]
+[*]Drag to pan, mouse wheel to zoom[/*]
 [/list]
 
 [line]
 
-[size=4][b]Change Log v0.10[/b][/size]
+[size=4][b]Installation[/b][/size]
+[list=1]
+[*]Install [url=https://www.nexusmods.com/starrupture/mods/89]AlienX's Mod Loader[/url] into [code]StarRupture/Binaries/Win64/[/code][/*]
+[*]From the [b]Plugins[/b] folder of the archive, copy [b]MapExtension_Plugin.dll[/b], [b]MapExtension_Plugin.json[/b] and the [b]MapExtension[/b] folder into [code]StarRupture/Binaries/Win64/ModLoader/Plugins/[/code][/*]
+[*]Start the game, load your save, press [b]F8[/b][/*]
+[/list]
+
+[list]
+[*]Keep the [b]MapExtension[/b] folder next to the DLL: it holds the world catalog (deposits, plants, points of interest)[/*]
+[*]Install from the archive, not the DLL alone: [b]MapExtension_Plugin.json[/b] is what lets the Mod Loader update the plugin by itself[/*]
+[*]In co-op, every player installs the same MapExtension version[/*]
+[/list]
+
+[b]Folder tree after installation[/b]
+[spoiler]
+[code]StarRupture/
+|-- Binaries/
+|   `-- Win64/
+|       |-- <Mod Loader files> (dwmapi.dll)
+|       `-- ModLoader/
+|           `-- Plugins/
+|               |-- MapExtension_Plugin.dll
+|               |-- MapExtension_Plugin.json (enables automatic updates)
+|               |-- MapExtension/
+|               |   `-- map-data/ (world catalog)
+|               `-- config/
+|                   `-- MapExtension_Plugin.ini (created on first launch)[/code]
+[/spoiler]
+
+[line]
+
+[size=4][b]What's new in 0.11[/b][/size]
+
+[b]Dedicated servers are supported again.[/b] The server package is back for the latest game update. Players install the client package; the server also needs the server package. Update both together.
+[list]
+[*]Server: Mod Loader [b]1.28.1[/b] or newer. Players: Mod Loader [b]1.28.0[/b] or newer[/*]
+[*]Not tested on a running dedicated server yet: if you try it, please report what works and attach the server's [b]modloader.log[/b][/*]
+[/list]
+
+[b]Updating from 0.10:[/b] replace the DLL; the [b]MapExtension[/b] folder and your config file do not change. [b]Do it by hand this one time[/b]: versions up to 0.10 reported a version number the Mod Loader cannot compare, so they were never updated automatically. From 0.11 on, updates are automatic through the Mod Loader.
+
+Older versions: see the [b]Logs[/b] tab or the full change log at the bottom of this page.
+
+[line]
+
+[size=4][b]Updates[/b][/size]
+
+With [b]MapExtension_Plugin.json[/b] next to the DLL, the Mod Loader checks for a newer version when the game starts and replaces [b]MapExtension_Plugin.dll[/b] for you.
+[list]
+[*]Only the DLL is updated. When a release says the world catalog changed, copy the [b]MapExtension[/b] folder again from the archive[/*]
+[*]To turn automatic updates off, set [code]Enabled=0[/code] under [code][AutoUpdate][/code] in [b]modloader.ini[/b][/*]
+[/list]
+
+[line]
+
+[size=4][b]Configuration[/b][/size]
+
+The defaults are fine for most players. The file is created on first launch at [code]ModLoader/Plugins/config/MapExtension_Plugin.ini[/code]
+
+[b]Settings and defaults[/b]
+[spoiler]
+[code][General]
+Enabled=1
+
+[Runtime]
+RefreshIntervalMs=2000
+
+[Coop]
+ShareMapWithClients=0
+
+[InGameMap]
+ToggleKey=F8
+TileBudgetMiB=64
+ShowPopup=1
+
+[Diagnostics]
+FieldAudit=0[/code]
+[list]
+[*][b]Enabled[/b]: turns the plugin on or off[/*]
+[*][b]RefreshIntervalMs[/b]: how often runtime data is refreshed[/*]
+[*][b]ShareMapWithClients[/b]: as co-op host, share your map with joining players (experimental; also in the map toolbar)[/*]
+[*][b]ToggleKey[/b]: key that opens and closes the map[/*]
+[*][b]TileBudgetMiB[/b]: video memory for full-resolution map terrain (0 keeps the low-resolution preview only)[/*]
+[*][b]ShowPopup[/b]: welcome window when a game is loaded (0 hides it)[/*]
+[*][b]FieldAudit[/b]: writes a detailed log after a game update, only useful for a bug report[/*]
+[/list]
+[/spoiler]
+
+[line]
+
+[size=4][b]FAQ[/b][/size]
+
+[b]Nothing happens when I press F8.[/b]
+[spoiler]
+Check that [b]ToggleKey[/b] in [b]MapExtension_Plugin.ini[/b] is not used by another mod, and that the Mod Loader is installed ([b]modloader.log[/b] should mention MapExtension).
+[/spoiler]
+
+[b]The map opens but deposits and plants are missing.[/b]
+[spoiler]
+The [b]MapExtension[/b] folder is not next to the DLL. Copy it again from the archive into [b]ModLoader\Plugins[/b].
+[/spoiler]
+
+[b]A part of the map is missing after a game update (for example monolith states).[/b]
+[spoiler]
+The Mod Loader could not find a value that part needs on the new game build yet, so it turned off only that feature. It usually comes back once the Mod Loader's game data is updated (checked at each game start). If it does not, report it with your [b]modloader.log[/b]; [code]FieldAudit=1[/code] in [b]MapExtension_Plugin.ini[/b] makes that log more useful.
+[/spoiler]
+
+[b]Does it work in co-op? On a dedicated server?[/b]
+[spoiler]
+Co-op: yes, experimentally. Every player installs the same version and the host shares the map from the toolbar. Dedicated server: yes since 0.11, with the server package installed on the server.
+[/spoiler]
+
+[b]What happened to MapExtensionViewer.html?[/b]
+[spoiler]
+It was removed in 0.8 together with the local HTTP endpoints: the map is now inside the game and the mod opens no network port. You can delete the HTML file and the [b]map-tiles[/b] and [b]map-data[/b] folders kept next to it.
+[/spoiler]
+
+[b]Does it change my save or play for me?[/b]
+[spoiler]
+No. The mod only observes: it automates nothing, does not change your save and sends no commands to the game. It does not replace the game's map either; it is an extra panel focused on logistics and world state.
+[/spoiler]
+
+[line]
+
+[size=4][b]Feedback and credits[/b][/size]
+
+The mod is functional and still evolving. Bug reports go in the [b]Bugs[/b] tab, ideas and questions in [b]Posts[/b]; please attach your [b]modloader.log[/b].
+
+[list]
+[*][b]AlienX[/b] for the [url=https://www.nexusmods.com/starrupture/mods/89]Mod Loader[/url] that makes plugin mods possible[/*]
+[*][b]bithoarder[/b] for [b]StarRuptureMap[/b], the background of the former browser viewer[/*]
+[*][b]Mralexandresys[/b] for MapExtension[/*]
+[/list]
+
+[line]
+
+[size=4][b]Full change log[/b][/size]
+[spoiler]
+[size=3][b][u]Change Log v0.11[/u][/b][/size]
+[list]
+[*]Dedicated servers are supported again: the server package is published for the latest game update[/*]
+[*]The server plugin now reads game data by name like the client, so it keeps working after a server update[/*]
+[*]Needs Mod Loader 1.28.0 or newer (1.28.1 or newer on the server). Update the client and server plugins together (sync protocol unchanged, v6)[/*]
+[/list]
+
+[size=3][b][u]Change Log v0.10[/u][/b][/size]
 
 [b]Keeps working after a game update[/b]
 [list]
@@ -70,7 +247,7 @@ The goal is simple: [b]make your world easier to read[/b] once your base and tra
 [*]New diagnostic option [code][Diagnostics] FieldAudit[/code] (default 0, off). Only useful to send a detailed log after a game update[/*]
 [/list]
 
-[size=4][b]Change Log v0.9[/b][/size]
+[size=3][b][u]Change Log v0.9[/u][/b][/size]
 
 [b]Welcome window when a game is loaded[/b]
 [list]
@@ -92,7 +269,7 @@ The goal is simple: [b]make your world easier to read[/b] once your base and tra
 [*]Dedicated server: sync protocol unchanged (v6) and no server-side change; the 0.8 server DLL keeps working with the 0.9 client[/*]
 [/list]
 
-[size=4][b]Change Log v0.8[/b][/size]
+[size=3][b][u]Change Log v0.8[/u][/b][/size]
 
 [b]The map is now in the game[/b]
 [list]
@@ -134,7 +311,7 @@ The goal is simple: [b]make your world easier to read[/b] once your base and tra
 [*]Dedicated server: sync protocol unchanged (v6); update the server DLL together with the client[/*]
 [/list]
 
-[size=4][b]Change Log v0.7[/b][/size]
+[size=3][b][u]Change Log v0.7[/u][/b][/size]
 
 [b]Reorganized filter panel[/b]
 [list]
@@ -156,7 +333,7 @@ The goal is simple: [b]make your world easier to read[/b] once your base and tra
 [*]Your saved filters are kept. If the Display tab was open, the panel reopens on Filters[/*]
 [/list]
 
-[size=4][b]Change Log v0.6[/b][/size]
+[size=3][b][u]Change Log v0.6[/u][/b][/size]
 
 [b]World catalog[/b]
 [list]
@@ -190,7 +367,7 @@ The goal is simple: [b]make your world easier to read[/b] once your base and tra
 [*]New diagnostic option [code]LogResourceObservations[/code] (off by default)[/*]
 [/list]
 
-[size=4][b]Change Log v0.5[/b][/size]
+[size=3][b][u]Change Log v0.5[/u][/b][/size]
 [list]
 [*]The plugin now updates itself through the Mod Loader when installed from the client archive[/*]
 [*]The map viewer warns you when it is out of date and gives you a direct download link[/*]
@@ -199,7 +376,7 @@ The goal is simple: [b]make your world easier to read[/b] once your base and tra
 [*]Removed the obsolete settings from the config file[/*]
 [/list]
 
-[size=4][b]Change Log v0.4[/b][/size]
+[size=3][b][u]Change Log v0.4[/u][/b][/size]
 [list]
 [*]Optimized map rendering for a cleaner and smoother view[/*]
 [*]Dedicated server performance optimizations for smoother map updates[/*]
@@ -209,7 +386,7 @@ The goal is simple: [b]make your world easier to read[/b] once your base and tra
 [*]The map viewer now comes with a map image folder that must stay next to the HTML file[/*]
 [/list]
 
-[size=4][b]Change Log 0.3[/b][/size]
+[size=3][b][u]Change Log 0.3[/u][/b][/size]
 [list]
 [*]Added a new map background[/*]
 [*]Added dedicated-server sync support for map and rupture data[/*]
@@ -217,212 +394,4 @@ The goal is simple: [b]make your world easier to read[/b] once your base and tra
 [*]Added map notes and custom annotations[/*]
 [*]Improved the map background and rupture timeline display[/*]
 [/list]
-
-
-[line]
-
-[size=4][b]How It Works[/b][/size]
-
-If you are new to this kind of mod, the idea is very simple:
-
-[list]
-[*]The [b]Mod Loader[/b] lets StarRupture load plugin mods[/*]
-[*]This plugin runs while your game is open and reads the state of your current session[/*]
-[*]Press [b]F8[/b] and the map opens as a panel over the game[/*]
-[*]In co-op, the host can send their map to the players who join (experimental)[/*]
-[*]It asks the Mod Loader for every game value by name, so it keeps working after a game update[/*]
-[/list]
-
-The mod only [b]observes[/b]. It does not automate anything, does not change your save and does not send commands to the game.
-
-[line]
-
-[size=4][b]What You Will See[/b][/size]
-[list]
-[*]Where your cargo buildings are, which ones are connected, and which items travel through those links[/*]
-[*]Where teleporters, players and your base cores are[/*]
-[*]The state and charge of every monolith, and which base an attack is heading for[/*]
-[*]Which antennas are activated[/*]
-[*]Which abandoned bases you have discovered and what is left in them[/*]
-[*]Where extractor deposits are, and how pure they are[/*]
-[*]The current rupture phase and its resource[/*]
-[/list]
-
-The built-in world catalog shows deposits, plants and points of interest right away, with no scan or exploration needed. These positions are pre-generated; they are not live observations.
-
-[line]
-
-[size=4][b]Solo And Co-op Support[/b][/size]
-
-The plugin works in solo and in co-op.
-
-[list]
-[*][b]Solo:[/b] the plugin reads everything locally from the running game[/*]
-[*][b]Co-op (experimental):[/b] every player installs the client archive. The host can tick [b]Share map with co-op players (experimental)[/b] in the map toolbar so the joining players see the host's map. Everyone needs the same MapExtension version. Not tested in a real co-op game yet: feedback is welcome[/*]
-[*][b]Dedicated server:[/b] no longer supported for now, since StarRupture ended dedicated-server support. The last server package (0.8) is no longer maintained[/*]
-[/list]
-
-[line]
-
-[size=4][b]Requirements[/b][/size]
-[list]
-[*][b][url=https://www.nexusmods.com/starrupture/mods/89]AlienX's Mod Loader[/url][/b][/*]
-[*][b]MapExtension_Plugin[/b] installed on the client[/*]
-[/list]
-
-[line]
-
-[size=4][b]Installation[/b][/size]
-[list=1]
-[*]Install [b]AlienX's Mod Loader[/b] first[/*]
-[*]Extract the Mod Loader into
-[code]StarRupture/Binaries/Win64/[/code]
-[/*]
-[*]Copy everything inside the [b]Plugins[/b] folder of the client archive ([b]MapExtension_Plugin.dll[/b], [b]MapExtension_Plugin.json[/b] and the [b]MapExtension[/b] folder) into
-[code]StarRupture/Binaries/Win64/ModLoader/Plugins/[/code]
-[/*]
-[*]Start the game and load your save[/*]
-[*]Press [b]F8[/b] to open the map[/*]
-[/list]
-
-[b]Keep the MapExtension folder next to the DLL.[/b] It holds the world catalog. Without it the map still opens, but deposits, plants and points of interest are missing.
-
-[b]Install from the client archive, not from the standalone DLL file.[/b] The archive also contains [b]MapExtension_Plugin.json[/b], a small file that lets the Mod Loader update the plugin on its own later on. Without it, the plugin will never update by itself.
-
-In co-op, every player installs the client archive the same way, with the same MapExtension version.
-
-[line]
-
-[size=4][b]Updates[/b][/size]
-
-Once [b]MapExtension_Plugin.json[/b] sits next to the DLL in your [b]ModLoader\Plugins[/b] folder, the Mod Loader checks for a newer plugin version when the game starts and replaces [b]MapExtension_Plugin.dll[/b] for you.
-
-[list]
-[*]The automatic update only replaces the plugin DLL. It does [b]not[/b] update the [b]MapExtension[/b] folder; when a release says the world catalog changed, copy that folder again from the client archive[/*]
-[*]In co-op, make sure the host and the joining players run the same MapExtension version: the map is only shared between identical versions[/*]
-[*]Automatic updates can be turned off in the Mod Loader by setting [code]Enabled=0[/code] under the [code][AutoUpdate][/code] section of [b]modloader.ini[/b][/*]
-[/list]
-
-[line]
-
-[size=4][b]Configuration[/b][/size]
-
-On first launch, the plugin creates:
-
-[code]ModLoader/Plugins/config/MapExtension_Plugin.ini[/code]
-
-Main defaults:
-
-[code][General]
-Enabled=1
-
-[Runtime]
-RefreshIntervalMs=2000
-
-[Coop]
-ShareMapWithClients=0
-
-[InGameMap]
-ToggleKey=F8
-TileBudgetMiB=64
-ShowPopup=1[/code]
-
-
-[list]
-[*][b]Enabled[/b]: turns the plugin on or off[/*]
-[*][b]RefreshIntervalMs[/b]: how often the runtime data is refreshed[/*]
-[*][b]Coop.ShareMapWithClients[/b]: when you host a co-op game, share your map with the players who join (experimental, also toggled from the map toolbar)[/*]
-[*][b]InGameMap.ToggleKey[/b]: key that opens and closes the map[/*]
-[*][b]InGameMap.TileBudgetMiB[/b]: video memory allowed for full-resolution map terrain (0 keeps the low-resolution preview only)[/*]
-[*][b]InGameMap.ShowPopup[/b]: window shown when a game is loaded, closed with OK: the map opens with F8, and players coming from a version older than 0.7 must download the mod again (0 hides it)[/*]
-[/list]
-
-Most players will not need to change anything. The default settings are enough to use the mod.
-
-[line]
-
-[size=4][b]Quick FAQ[/b][/size]
-
-[b]Does this replace the in-game map?[/b]
-
-No. It is an extra map panel, opened with F8, focused on logistics and world state.
-
-[b]What happened to MapExtensionViewer.html?[/b]
-
-It was removed in 0.8, along with the local HTTP endpoints it used. The map is now inside the game. You can delete the HTML file and the [b]map-tiles[/b] and [b]map-data[/b] folders you kept next to it; an old copy of the page no longer receives any data.
-
-[b]The map opens but deposits and plants are missing.[/b]
-
-The [b]MapExtension[/b] folder is not next to the DLL. Copy it again from the client archive into [b]ModLoader\Plugins[/b].
-
-[b]Nothing happens when I press F8.[/b]
-
-Check that the [b]ToggleKey[/b] in [b]MapExtension_Plugin.ini[/b] is not used by another mod.
-
-[b]Does the mod still work after a game update?[/b]
-
-Yes. Since 0.10 MapExtension asks the Mod Loader for everything it reads from the game, so no MapExtension update is needed. Keep the Mod Loader up to date.
-
-[b]A part of the map is missing after a game update (for example monolith states).[/b]
-
-The Mod Loader could not find a value that part needs on the new game build yet, so it turned off only that feature; the rest keeps working. It usually comes back once the Mod Loader's game data is updated (checked at each game start). If it does not, please report it with your [b]modloader.log[/b]; setting [code]FieldAudit=1[/code] in [b]MapExtension_Plugin.ini[/b] makes that log more useful.
-
-[b]Is this a client-side mod?[/b]
-
-Yes. [b]MapExtension_Plugin[/b] is installed on the client.
-
-[b]Does it work on a dedicated server?[/b]
-
-Not any more, for now. StarRupture ended dedicated-server support, so MapExtension no longer publishes or maintains a server build. Multiplayer support goes to co-op.
-
-[b]Does it work in co-op?[/b]
-
-Yes, experimentally. Every player installs the mod; the host can share their map from the map toolbar. This has not been tested in a real co-op game yet, so please report how it goes.
-
-[b]Does the mod update itself?[/b]
-
-Yes, as long as you installed from the client archive so that [b]MapExtension_Plugin.json[/b] sits next to the DLL in your [b]ModLoader\Plugins[/b] folder. Only the plugin DLL is updated automatically.
-
-[line]
-
-[size=4][b]Project Status[/b][/size]
-
-This mod is functional and still evolving. Feedback, fixes, and contributions are welcome.
-
-[line]
-
-[size=4][b]Credits[/b][/size]
-[list]
-[*][b]AlienX's Mod Loader[/b] for making plugin-based modding possible[/*]
-[*][b]bithoarder[/b] for [b]StarRuptureMap[/b], whose map was the background of the former browser viewer[/*]
-[*][b]Mralexandresys[/b] for [b]MapExtension_Plugin[/b][/*]
-[/list]
-
-[line]
-
-[size=4][b]Example Folder Tree[/b][/size]
-
-After installation, your files should look similar to this:
-
-[code]StarRupture/
-|-- Binaries/
-|   `-- Win64/
-|       |-- <Mod Loader files> (dwmapi.dll)
-|       `-- ModLoader/
-|           `-- Plugins/
-|               |-- MapExtension_Plugin.dll
-|               |-- MapExtension_Plugin.json (enables automatic updates)
-|               |-- MapExtension/
-|               |   `-- map-data/ (world catalog)
-|               `-- config/
-|                   `-- MapExtension_Plugin.ini (auto create)[/code]
-
-[list]
-[*]The Mod Loader files must be inside
-[code]StarRupture/Binaries/Win64/[/code]
-[/*]
-[*][b]MapExtension_Plugin.dll[/b], [b]MapExtension_Plugin.json[/b] and the [b]MapExtension[/b] folder must be inside
-[code]StarRupture/Binaries/Win64/ModLoader/Plugins/[/code]
-[/*]
-[*][b]MapExtension_Plugin.json[/b] must stay next to the DLL so the Mod Loader can update the plugin automatically[/*]
-[/list]
+[/spoiler]

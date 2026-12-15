@@ -90,6 +90,7 @@ jobs:
 
           "SDK_TAG=$sdkTag" >> $env:GITHUB_OUTPUT
           "PLUGIN_TAG=$pluginTag" >> $env:GITHUB_OUTPUT
+          "PLUGIN_VERSION=$pluginVersion" >> $env:GITHUB_OUTPUT
           "BUILD_AUTHOR=$trimmedAuthor" >> $env:GITHUB_OUTPUT
 
       - name: Checkout MapExtension_Plugin
@@ -139,7 +140,7 @@ jobs:
             throw 'MSBuild.exe introuvable. Installe Visual Studio 2022 ou Build Tools avec MSBuild.'
           }
 
-          # The client is PLUGIN_MAP_MIGRATED: it must name the game build its Game-SDK is for,
+          # Both builds are PLUGIN_MAP_MIGRATED; the client must name the game build its Game-SDK is for,
           # from the Game-SDK's build_cl.txt or from the game_built_cl input.
           $gameBuiltCl = [string]'${{ inputs.game_built_cl }}'
           $gameBuiltCl = $gameBuiltCl.Trim()
@@ -166,9 +167,29 @@ jobs:
             /p:RepoRootDir="$repoRootWithSlash" `
             /p:PluginSdkRootDir="$sdkRootWithSlash" `
             /p:PostBuildEventUseInBuild=false `
-            /p:ModLoaderBuildTag="${{ steps.meta.outputs.PLUGIN_TAG }}" `
+            /p:ModLoaderBuildTag="${{ steps.meta.outputs.PLUGIN_VERSION }}" `
             /p:ModLoaderBuildAuthor="${{ steps.meta.outputs.BUILD_AUTHOR }}" `
             /p:PluginGameBuiltCL="$gameBuiltCl"
+
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+          # The server reads its own Server\build_cl.txt: game_built_cl is the client's.
+          Write-Host "Build de MapExtension_Plugin en Server Release|x64"
+
+          & $msbuild "MapExtension_Plugin.sln" `
+            /t:MapExtension_Plugin `
+            /m `
+            /p:Configuration="Server Release" `
+            /p:Platform=x64 `
+            /p:PlatformToolset=v143 `
+            /p:SolutionDir="$repoRootWithSlash" `
+            /p:RepoRootDir="$repoRootWithSlash" `
+            /p:PluginSdkRootDir="$sdkRootWithSlash" `
+            /p:PostBuildEventUseInBuild=false `
+            /p:ModLoaderBuildTag="${{ steps.meta.outputs.PLUGIN_VERSION }}" `
+            /p:ModLoaderBuildAuthor="${{ steps.meta.outputs.BUILD_AUTHOR }}"
 
           if ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
@@ -180,6 +201,9 @@ jobs:
         working-directory: plugin
         run: |
           $tag = "${{ steps.meta.outputs.PLUGIN_TAG }}"
+          # The loader compares plugin versions by number, so the manifests and the DLL carry
+          # "v0.11"; the tag (Nexus, zips, release title) keeps its ML-... form.
+          $pluginVersion = "${{ steps.meta.outputs.PLUGIN_VERSION }}"
           $repoRoot = (Resolve-Path .).Path
           $packageRoot = Join-Path $env:GITHUB_WORKSPACE "package"
           $clientStageRoot = Join-Path $packageRoot "MapExtension_Plugin-client"
@@ -221,7 +245,7 @@ jobs:
 
           $manifest = [ordered]@{
             plugin_name = "MapExtension_Plugin"
-            version = $tag
+            version = $pluginVersion
             interface_version_min = $interfaceVersionMin
             interface_version_max = $interfaceVersionMax
             download_url = $downloadUrl
@@ -230,6 +254,8 @@ jobs:
 
           Copy-Item $clientDllSource (Join-Path $clientPluginsDir "MapExtension_Plugin.dll") -Force
           Copy-Item $clientDllSource $clientDllAssetPath -Force
+          $manifest.download_sha256 = (Get-FileHash $clientDllAssetPath -Algorithm SHA256).Hash.ToLower()
+          $manifest | ConvertTo-Json -Depth 1 | Out-File $manifestPath -Encoding utf8NoBOM
           if (Test-Path $clientPdbSource) {
             Copy-Item $clientPdbSource (Join-Path $clientPluginsDir "MapExtension_Plugin.pdb") -Force
           }
@@ -245,16 +271,48 @@ jobs:
           }
           Compress-Archive -Path "$clientStageRoot\*" -DestinationPath $clientZipPath
 
+          # Dedicated server: the DLL alone, with its own update sidecar and manifest.
+          $serverStageRoot = Join-Path $packageRoot "MapExtension_Plugin-server"
+          $serverPluginsDir = Join-Path $serverStageRoot "Plugins"
+          $serverDllSource = Join-Path $repoRoot "build\Server Release\Plugins\MapExtension_Plugin.dll"
+          $serverPdbSource = Join-Path $repoRoot "build\Server Release\Plugins\MapExtension_Plugin.pdb"
+          New-Item -ItemType Directory -Force -Path $serverPluginsDir | Out-Null
+
+          $serverDllAssetName = "MapExtension_Plugin-Server.dll"
+          $serverDllAssetPath = Join-Path $env:GITHUB_WORKSPACE $serverDllAssetName
+          $serverManifestPath = Join-Path $env:GITHUB_WORKSPACE "MapExtension_Plugin-server-manifest.json"
+          $sidecar.manifest_url = "https://github.com/${{ github.repository }}/releases/latest/download/MapExtension_Plugin-server-manifest.json"
+          $sidecar | ConvertTo-Json -Depth 1 | Out-File (Join-Path $serverPluginsDir "MapExtension_Plugin.json") -Encoding utf8NoBOM
+          $manifest.download_url = "https://github.com/${{ github.repository }}/releases/download/$tag/$serverDllAssetName"
+
+          Copy-Item $serverDllSource (Join-Path $serverPluginsDir "MapExtension_Plugin.dll") -Force
+          Copy-Item $serverDllSource $serverDllAssetPath -Force
+          $manifest.download_sha256 = (Get-FileHash $serverDllAssetPath -Algorithm SHA256).Hash.ToLower()
+          $manifest | ConvertTo-Json -Depth 1 | Out-File $serverManifestPath -Encoding utf8NoBOM
+          if (Test-Path $serverPdbSource) {
+            Copy-Item $serverPdbSource (Join-Path $serverPluginsDir "MapExtension_Plugin.pdb") -Force
+          }
+          $serverZipPath = Join-Path $env:GITHUB_WORKSPACE "MapExtension_Plugin-$tag-server.zip"
+          if (Test-Path $serverZipPath) {
+            Remove-Item $serverZipPath -Force
+          }
+          Compress-Archive -Path "$serverStageRoot\*" -DestinationPath $serverZipPath
+
+          "SERVER_ZIP_PATH=$serverZipPath" >> $env:GITHUB_OUTPUT
+          "SERVER_DLL_PATH=$serverDllAssetPath" >> $env:GITHUB_OUTPUT
+          "SERVER_MANIFEST_PATH=$serverManifestPath" >> $env:GITHUB_OUTPUT
           "CLIENT_ZIP_PATH=$clientZipPath" >> $env:GITHUB_OUTPUT
           "CLIENT_DLL_PATH=$clientDllAssetPath" >> $env:GITHUB_OUTPUT
           "CLIENT_MANIFEST_PATH=$manifestPath" >> $env:GITHUB_OUTPUT
 
       - name: Validate Nexus Mods configuration
+        id: nexus_config
         if: ${{ inputs.draft == false }}
         shell: pwsh
         env:
           NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
           NEXUSMODS_CLIENT_FILE_ID: ${{ secrets.NEXUSMODS_CLIENT_FILE_ID }}
+          NEXUSMODS_SERVER_FILE_ID: ${{ secrets.NEXUSMODS_SERVER_FILE_ID }}
           NEXUSMODS_MOD_ID: ${{ vars.NEXUSMODS_MOD_ID }}
           NEXUSMODS_CHANGELOG: ${{ inputs.changelog }}
         run: |
@@ -270,6 +328,12 @@ jobs:
           }
 
           Write-Host 'Nexus Mods client upload is enabled.'
+          if (-not [string]::IsNullOrWhiteSpace($env:NEXUSMODS_SERVER_FILE_ID)) {
+            "SERVER_UPLOAD=true" >> $env:GITHUB_OUTPUT
+            Write-Host 'Nexus Mods server upload is enabled.'
+          } else {
+            Write-Host 'Nexus Mods server upload is disabled (NEXUSMODS_SERVER_FILE_ID is not set).'
+          }
 
       - name: Upload client package to Nexus Mods
         id: nexus_client
@@ -290,6 +354,23 @@ jobs:
           update_mod_version: true
           mod_id: ${{ vars.NEXUSMODS_MOD_ID }}
           changelog: ${{ inputs.changelog }}
+
+      - name: Upload server package to Nexus Mods
+        id: nexus_server
+        if: ${{ inputs.draft == false && steps.nexus_config.outputs.SERVER_UPLOAD == 'true' }}
+        uses: Nexus-Mods/upload-action@v1.0.0-beta.10
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ secrets.NEXUSMODS_SERVER_FILE_ID }}
+          filename: ${{ steps.package.outputs.SERVER_ZIP_PATH }}
+          version: ${{ steps.meta.outputs.PLUGIN_TAG }}
+          display_name: MapExtension_Plugin ${{ steps.meta.outputs.PLUGIN_TAG }} - Server
+          description: Dedicated server package for MapExtension_Plugin ${{ steps.meta.outputs.PLUGIN_TAG }}
+          category: optional
+          archive_existing_version: true
+          primary_mod_manager_download: false
+          allow_mod_manager_download: false
+          show_requirements_pop_up:  true
 
       - name: Create GitHub release
         if: ${{ success() }}
@@ -313,6 +394,9 @@ jobs:
             "${{ steps.package.outputs.CLIENT_ZIP_PATH }}",
             "${{ steps.package.outputs.CLIENT_DLL_PATH }}",
             "${{ steps.package.outputs.CLIENT_MANIFEST_PATH }}",
+            "${{ steps.package.outputs.SERVER_ZIP_PATH }}",
+            "${{ steps.package.outputs.SERVER_DLL_PATH }}",
+            "${{ steps.package.outputs.SERVER_MANIFEST_PATH }}",
             '--repo', '${{ github.repository }}',
             # Tag the commit that was built, not the tip of the default branch.
             '--target', '${{ github.sha }}',
@@ -338,6 +422,8 @@ jobs:
           Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value ('- Client zip: `{0}`' -f '${{ steps.package.outputs.CLIENT_ZIP_PATH }}')
           Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value ('- Client DLL auto-update asset: `{0}`' -f '${{ steps.package.outputs.CLIENT_DLL_PATH }}')
           Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value ('- Client manifest asset: `{0}`' -f '${{ steps.package.outputs.CLIENT_MANIFEST_PATH }}')
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value ('- Server zip: `{0}`' -f '${{ steps.package.outputs.SERVER_ZIP_PATH }}')
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value ('- Server DLL auto-update asset: `{0}`' -f '${{ steps.package.outputs.SERVER_DLL_PATH }}')
           if ('${{ inputs.draft }}' -eq 'false') {
             Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value ('- Nexus client version ID: `{0}`' -f '${{ steps.nexus_client.outputs.version_id }}')
           } else {
