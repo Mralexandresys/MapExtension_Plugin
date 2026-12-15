@@ -217,6 +217,8 @@ The workflow:
 8. creates a plugin tag in the format `ML-<sdk-version>-vX.Y` (for example `ML-2026.04.09-200640-v0.2` or `ML-v1.2.0-v0.2`, depending on the selected SDK tag)
 9. publishes a GitHub release in the plugin repository
 
+The loader compares plugin versions by number: the DLL (`MODLOADER_BUILD_TAG`) and both manifests carry the `plugin_version` input (for example `v0.11`), never the `ML-...` tag, which is kept for the GitHub release, the zips and Nexus. The manifests also carry `download_sha256`. Builds up to 0.10 reported the full tag, which the loader cannot compare, so players coming from them replace the DLL by hand once; say so in the release notes of the first release built this way.
+
 The modloader auto-updater replaces `MapExtension_Plugin.dll` only. `Plugins/MapExtension/map-data/` is never updated by it, so a release that changes the catalog must tell users to copy that folder again.
 
 The server archive ships its own sidecar, pointing at the server manifest. Sync protocol v6 requires an exact protocol-version match, so releases using it must tell server admins to update the client and dedicated-server DLLs together. A mixed-version pair ignores incompatible packets and cannot publish a remote snapshot.

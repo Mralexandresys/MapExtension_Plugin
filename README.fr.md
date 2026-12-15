@@ -73,6 +73,7 @@ Les mises a jour automatiques peuvent etre desactivees globalement dans le modlo
 ### Mise a jour depuis la 0.10
 
 - Remplacer la DLL client ; le dossier `Plugins/MapExtension/` ne change pas. Mettre le Mod Loader en 1.28.0 ou plus recent.
+- **Remplacer la DLL a la main, cette fois-ci seulement.** Jusqu'a la 0.10 le plugin annoncait une version que le Mod Loader ne sait pas comparer, donc il ne proposait jamais de mise a jour. A partir de la 0.11 le plugin annonce un simple numero (`v0.11`) et le Mod Loader le met a jour tout seul a chaque release suivante (et il pourra s'installer depuis l'onglet Browse du Mod Loader une fois liste).
 - Serveur dedie : le paquet serveur est de retour. Copier le contenu de son dossier `Plugins/` dans le dossier `Plugins/` du ModLoader du serveur, en remplacant une eventuelle DLL 0.8. Demande le Mod Loader 1.28.1 ou plus recent.
 
 ### Mise a jour depuis la 0.9

@@ -49,7 +49,7 @@ namespace
 
 	void RenderPopup(IModLoaderImGui* ui)
 	{
-		constexpr const char* kId = "MapExtension 0.9###mapext_popup";
+		constexpr const char* kId = "MapExtension 0.11###mapext_popup";
 		if (g_popupOpenPending.exchange(false))
 		{
 			ui->OpenPopup(kId, 0);
@@ -62,6 +62,11 @@ namespace
 		const std::string key = g_toggleKey.empty() ? std::string("the map key") : g_toggleKey;
 		ui->TextColored(1.0f, 0.8f, 0.25f, 1.0f, "MapExtension now runs inside the game");
 		ui->TextWrapped(("Press " + key + " to open the logistics map. The browser page (MapExtensionViewer.html) is gone.").c_str());
+		ui->Spacing();
+		ui->Separator();
+		ui->Spacing();
+		ui->TextColored(0.4f, 0.9f, 0.5f, 1.0f, "Updates are now automatic");
+		ui->TextWrapped("Up to 0.10 the Mod Loader could not update MapExtension, so the DLL had to be replaced by hand. From this version on it updates MapExtension by itself.");
 		ui->Spacing();
 		ui->Separator();
 		ui->Spacing();

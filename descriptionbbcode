@@ -108,7 +108,7 @@ Solo, co-op (experimental) and dedicated servers - keeps working after game upda
 [*]Not tested on a running dedicated server yet: if you try it, please report what works and attach the server's [b]modloader.log[/b][/*]
 [/list]
 
-[b]Updating from 0.10:[/b] replace the DLL; the [b]MapExtension[/b] folder and your config file do not change.
+[b]Updating from 0.10:[/b] replace the DLL; the [b]MapExtension[/b] folder and your config file do not change. [b]Do it by hand this one time[/b]: versions up to 0.10 reported a version number the Mod Loader cannot compare, so they were never updated automatically. From 0.11 on, updates are automatic through the Mod Loader.
 
 Older versions: see the [b]Logs[/b] tab or the full change log at the bottom of this page.
 

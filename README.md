@@ -73,6 +73,7 @@ Automatic updates can be disabled modloader-wide with `[AutoUpdate] Enabled=0` i
 ### Upgrading from 0.10
 
 - Replace the client DLL; the `Plugins/MapExtension/` folder does not change. Update the Mod Loader to 1.28.0 or newer.
+- **Replace the DLL by hand this one time.** Up to 0.10 the plugin reported a version the Mod Loader cannot compare, so it never offered an update. From 0.11 the plugin reports a plain number (`v0.11`), and the Mod Loader updates it by itself on every later release (and it can be installed from the Mod Loader's Browse tab once listed).
 - Dedicated server: the server package is back. Copy the content of its `Plugins/` folder into the server's ModLoader `Plugins/` folder, replacing any 0.8 DLL. Needs Mod Loader 1.28.1 or newer.
 
 ### Upgrading from 0.9

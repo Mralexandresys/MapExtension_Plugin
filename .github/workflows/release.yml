@@ -90,6 +90,7 @@ jobs:
 
           "SDK_TAG=$sdkTag" >> $env:GITHUB_OUTPUT
           "PLUGIN_TAG=$pluginTag" >> $env:GITHUB_OUTPUT
+          "PLUGIN_VERSION=$pluginVersion" >> $env:GITHUB_OUTPUT
           "BUILD_AUTHOR=$trimmedAuthor" >> $env:GITHUB_OUTPUT
 
       - name: Checkout MapExtension_Plugin
@@ -166,7 +167,7 @@ jobs:
             /p:RepoRootDir="$repoRootWithSlash" `
             /p:PluginSdkRootDir="$sdkRootWithSlash" `
             /p:PostBuildEventUseInBuild=false `
-            /p:ModLoaderBuildTag="${{ steps.meta.outputs.PLUGIN_TAG }}" `
+            /p:ModLoaderBuildTag="${{ steps.meta.outputs.PLUGIN_VERSION }}" `
             /p:ModLoaderBuildAuthor="${{ steps.meta.outputs.BUILD_AUTHOR }}" `
             /p:PluginGameBuiltCL="$gameBuiltCl"
 
@@ -187,7 +188,7 @@ jobs:
             /p:RepoRootDir="$repoRootWithSlash" `
             /p:PluginSdkRootDir="$sdkRootWithSlash" `
             /p:PostBuildEventUseInBuild=false `
-            /p:ModLoaderBuildTag="${{ steps.meta.outputs.PLUGIN_TAG }}" `
+            /p:ModLoaderBuildTag="${{ steps.meta.outputs.PLUGIN_VERSION }}" `
             /p:ModLoaderBuildAuthor="${{ steps.meta.outputs.BUILD_AUTHOR }}"
 
           if ($LASTEXITCODE -ne 0) {
@@ -200,6 +201,9 @@ jobs:
         working-directory: plugin
         run: |
           $tag = "${{ steps.meta.outputs.PLUGIN_TAG }}"
+          # The loader compares plugin versions by number, so the manifests and the DLL carry
+          # "v0.11"; the tag (Nexus, zips, release title) keeps its ML-... form.
+          $pluginVersion = "${{ steps.meta.outputs.PLUGIN_VERSION }}"
           $repoRoot = (Resolve-Path .).Path
           $packageRoot = Join-Path $env:GITHUB_WORKSPACE "package"
           $clientStageRoot = Join-Path $packageRoot "MapExtension_Plugin-client"
@@ -241,7 +245,7 @@ jobs:
 
           $manifest = [ordered]@{
             plugin_name = "MapExtension_Plugin"
-            version = $tag
+            version = $pluginVersion
             interface_version_min = $interfaceVersionMin
             interface_version_max = $interfaceVersionMax
             download_url = $downloadUrl
@@ -250,6 +254,8 @@ jobs:
 
           Copy-Item $clientDllSource (Join-Path $clientPluginsDir "MapExtension_Plugin.dll") -Force
           Copy-Item $clientDllSource $clientDllAssetPath -Force
+          $manifest.download_sha256 = (Get-FileHash $clientDllAssetPath -Algorithm SHA256).Hash.ToLower()
+          $manifest | ConvertTo-Json -Depth 1 | Out-File $manifestPath -Encoding utf8NoBOM
           if (Test-Path $clientPdbSource) {
             Copy-Item $clientPdbSource (Join-Path $clientPluginsDir "MapExtension_Plugin.pdb") -Force
           }
@@ -278,10 +284,11 @@ jobs:
           $sidecar.manifest_url = "https://github.com/${{ github.repository }}/releases/latest/download/MapExtension_Plugin-server-manifest.json"
           $sidecar | ConvertTo-Json -Depth 1 | Out-File (Join-Path $serverPluginsDir "MapExtension_Plugin.json") -Encoding utf8NoBOM
           $manifest.download_url = "https://github.com/${{ github.repository }}/releases/download/$tag/$serverDllAssetName"
-          $manifest | ConvertTo-Json -Depth 1 | Out-File $serverManifestPath -Encoding utf8NoBOM
 
           Copy-Item $serverDllSource (Join-Path $serverPluginsDir "MapExtension_Plugin.dll") -Force
           Copy-Item $serverDllSource $serverDllAssetPath -Force
+          $manifest.download_sha256 = (Get-FileHash $serverDllAssetPath -Algorithm SHA256).Hash.ToLower()
+          $manifest | ConvertTo-Json -Depth 1 | Out-File $serverManifestPath -Encoding utf8NoBOM
           if (Test-Path $serverPdbSource) {
             Copy-Item $serverPdbSource (Join-Path $serverPluginsDir "MapExtension_Plugin.pdb") -Force
           }
