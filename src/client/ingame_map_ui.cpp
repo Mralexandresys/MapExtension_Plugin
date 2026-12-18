@@ -94,10 +94,30 @@ namespace
 
 	PluginWidgetDesc g_popupDesc = { "MapExtension##popup", &RenderPopup, &g_popupHints };
 
+	bool g_inGameplay = false;  // game thread uniquement
+
+	// Option changee pendant la partie : la fenetre suit tout de suite (le callback
+	// de config peut venir d'un autre thread, d'ou le renvoi sur le game thread).
+	void ApplyPopupOption(void*)
+	{
+		SetPopupVisible(g_inGameplay && MapExtensionPluginConfig::Config::InGameMapShowPopup());
+	}
+
+	void OnConfigChanged(const char* section, const char* key, const char*)
+	{
+		IPluginHooks* hooks = GetHooks();
+		if (section && key && std::strcmp(section, "InGameMap") == 0 && std::strcmp(key, "ShowPopup") == 0
+			&& hooks && hooks->Engine && hooks->Engine->PostToGameThread)
+		{
+			hooks->Engine->PostToGameThread(ApplyPopupOption, nullptr);
+		}
+	}
+
 	void OnUIStateChanged(uint64_t oldState, uint64_t newState, void*)
 	{
 		const bool wasInGame = (oldState & PLUGIN_UI_IN_GAMEPLAY) != 0;
 		const bool inGame = (newState & PLUGIN_UI_IN_GAMEPLAY) != 0;
+		g_inGameplay = inGame;
 		if (inGame && !wasInGame)
 		{
 			SetPopupVisible(MapExtensionPluginConfig::Config::InGameMapShowPopup());
@@ -135,6 +155,10 @@ namespace
 			{
 				SetPopupVisible(false);
 				hooks->GameMenu->RegisterOnUIStateChanged(PLUGIN_UI_IN_GAMEPLAY, OnUIStateChanged, nullptr);
+				if (hooks->UI && hooks->UI->RegisterOnConfigChanged)
+				{
+					hooks->UI->RegisterOnConfigChanged(GetPluginSelf(), OnConfigChanged);
+				}
 			}
 		}
 		if (hooks->World && hooks->World->RegisterOnAnyWorldBeginPlay)

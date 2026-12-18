@@ -67,6 +67,9 @@ namespace
 	// in from pages fetched before the catalog changed.
 	std::map<uint16_t, std::vector<PoiMarker>> g_poiPages;
 	uint64_t g_poiRevision = 0;
+	// Dernier catalogue complet : affiche tant que les pages de la nouvelle revision n'ont pas toutes
+	// ete recues, sinon Ignitium / Star Tears chutent a une seule page a chaque changement.
+	std::vector<PoiMarker> g_completePois;
 	uint16_t g_poiPageCount = 1;
 	uint16_t g_poiTotalCount = 0;
 	std::string g_poiPagesWorldName;
@@ -340,6 +343,7 @@ namespace MapExtensionClient
 			g_hasCargoSnapshot = false;
 			g_activeCargoSnapshot = {};
 			g_poiPages.clear();
+			g_completePois.clear();
 			g_poiRevision = 0;
 			g_poiPageCount = 1;
 			g_poiTotalCount = 0;
@@ -618,6 +622,10 @@ namespace MapExtensionClient
 				|| g_poiTotalCount != g_snapshotAssembly.PoisTotalCount)
 			{
 				g_poiPages.clear();
+				if (g_poiPagesWorldName != g_snapshotAssembly.WorldName)
+				{
+					g_completePois.clear();
+				}
 				g_poiPagesWorldName = g_snapshotAssembly.WorldName;
 				g_poiRevision = g_snapshotAssembly.PoiRevision;
 				g_poiPageCount = g_snapshotAssembly.PoiPageCount;
@@ -653,6 +661,14 @@ namespace MapExtensionClient
 				return;
 			}
 
+			if (hasEveryPoiPage)
+			{
+				g_completePois = snapshot.Pois;
+			}
+			else if (!g_completePois.empty())
+			{
+				snapshot.Pois = g_completePois;
+			}
 			g_nextPoiPageToRequest = static_cast<uint16_t>(
 				(g_snapshotAssembly.PoiPage + 1) % g_snapshotAssembly.PoiPageCount);
 
